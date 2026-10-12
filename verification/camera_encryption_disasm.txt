@@ -1,0 +1,88 @@
+0804BD20: cmp     r4, #0xd0
+0804BD22: movs    r0, r0
+0804BD24: ldr     r2, [pc, #0x14]
+0804BD26: ldr     r2, [r2]
+0804BD28: movs    r3, #0xf2
+0804BD2A: lsls    r3, r3, #4
+0804BD2C: adds    r2, r2, r3
+0804BD2E: ldr     r2, [r2]
+0804BD30: ldrh    r3, [r0]
+0804BD32: eors    r2, r3
+0804BD34: eors    r2, r1
+0804BD36: strh    r2, [r0]
+0804BD38: bx      lr
+0804BD3A: movs    r0, r0
+0804BD3C: str     r4, [r1, r1]
+0804BD3E: lsls    r0, r0, #0xc
+0804BD40: ldr     r2, [pc, #0x14]
+0804BD42: ldr     r3, [r2]
+0804BD44: movs    r2, #0xf2
+0804BD46: lsls    r2, r2, #4
+0804BD48: adds    r3, r3, r2
+0804BD4A: ldr     r2, [r0]
+0804BD4C: ldr     r3, [r3]
+0804BD4E: eors    r2, r3
+0804BD50: eors    r2, r1
+0804BD52: str     r2, [r0]
+0804BD54: bx      lr
+0804BD56: movs    r0, r0
+0804BD58: str     r4, [r1, r1]
+0804BD5A: lsls    r0, r0, #0xc
+0804BD5C: push    {r4, r5, lr}
+0804BD5E: adds    r4, r0, #0
+0804BD60: ldr     r5, [pc, #0x40]
+0804BD62: ldr     r0, [r5]
+0804BD64: ldr     r1, [pc, #0x40]
+0804BD66: adds    r0, r0, r1
+0804BD68: adds    r1, r4, #0
+0804BD6A: bl      #0x804bd40
+0804BD6E: adds    r0, r4, #0
+0804BD70: bl      #0x80547f8
+0804BD74: adds    r0, r4, #0
+0804BD76: bl      #0x8099840
+0804BD7A: adds    r0, r4, #0
+0804BD7C: bl      #0x816217c
+0804BD80: ldr     r0, [r5]
+0804BD82: movs    r1, #0xa4
+0804BD84: lsls    r1, r1, #2
+0804BD86: adds    r0, r0, r1
+0804BD88: adds    r1, r4, #0
+0804BD8A: bl      #0x804bd40
+0804BD8E: ldr     r0, [r5]
+0804BD90: movs    r1, #0xa5
+0804BD92: lsls    r1, r1, #2
+0804BD94: adds    r0, r0, r1
+0804BD96: adds    r1, r4, #0
+0804BD98: bl      #0x804bd24
+0804BD9C: pop     {r4, r5}
+0804BD9E: pop     {r0}
+0804BDA0: bx      r0
+0804BDA2: movs    r0, r0
+0804BDA4: str     r0, [r1, r1]
+0804BDA6: lsls    r0, r0, #0xc
+0804BDA8: subs    r5, #0x38
+0804BDAA: movs    r0, r0
+0804BDAC: push    {r4, r5, lr}
+0804BDAE: sub     sp, #0xc
+0804BDB0: bl      #0x800668c
+0804BDB4: bl      #0x800846c
+0804BDB8: bl      #0x8076b54
+0804BDBC: bl      #0x806fccc
+0804BDC0: ldr     r2, [pc, #0xe0]
+0804BDC2: ldrb    r0, [r2, #8]
+0804BDC4: movs    r1, #0x80
+0804BDC6: orrs    r0, r1
+0804BDC8: strb    r0, [r2, #8]
+0804BDCA: ldr     r0, [pc, #0xdc]
+0804BDCC: bl      #0x80006f4
+0804BDD0: ldr     r4, [pc, #0xd8]
+0804BDD2: adds    r0, r4, #0
+0804BDD4: movs    r1, #0xf0
+0804BDD6: movs    r2, #0x14
+0804BDD8: bl      #0x806fb90
+0804BDDC: adds    r0, r4, #0
+0804BDDE: movs    r1, #0xd0
+0804BDE0: movs    r2, #0x14
+0804BDE2: bl      #0x806fb90
+0804BDE6: movs    r0, #0
+0804BDE8: bl      #0x8001618

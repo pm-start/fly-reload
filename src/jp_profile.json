@@ -1,0 +1,13 @@
+{
+  "game_code": "BPRJ",
+  "hook_offset": "0x393054",
+  "expected_hook_hex": "ad710808",
+  "symbols": {
+    "OriginalFlyInWithBird": "0x080871AC",
+    "SetCameraPanningCallback": "0x0805A690",
+    "SetCameraPanning": "0x0805A69C",
+    "InstallCameraPanAheadCallback": "0x0805A6B4",
+    "gSprites": "0x020205B8"
+  }
+}
+

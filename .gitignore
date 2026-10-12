@@ -1,0 +1,37 @@
+# ROMs, saves, emulator states, and generated patches
+*.gba
+*.gb
+*.gbc
+*.sav
+*.srm
+*.ss[0-9]*
+*.state
+*.ips
+*.bps
+
+# Build products and local validation output
+work/
+outputs/
+roms/
+saves/
+states/
+screenshots/
+logs/
+*.o
+*.obj
+*.elf
+*.bin
+*.map
+*.log
+
+# Python / Node local runtime files
+__pycache__/
+*.py[cod]
+.venv/
+node_modules/
+
+# Editor and operating system files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

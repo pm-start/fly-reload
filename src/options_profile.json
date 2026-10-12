@@ -1,0 +1,26 @@
+{
+  "sources": ["options.c", "options_gate.S"],
+  "hooks": [
+    {"offset":"0x88490","expected_hex":"10b50a4b198e1020","entry":"FlyOptionsInput","kind":"thumb_abs8"},
+    {"offset":"0x88578","expected_hex":"f0b5474680b48cb0","entry":"FlyOptionsBuffer","kind":"thumb_abs8"},
+    {"offset":"0x8895C","expected_hex":"10b583b001201121","entry":"FlyOptionsNames","kind":"thumb_abs8"},
+    {"offset":"0x889B8","expected_hex":"10b5041c2404240c","entry":"FlyOptionsCursor","kind":"thumb_abs8"},
+    {"offset":"0x885A0","expected_hex":"0130","replacement_hex":"0030"},
+    {"offset":"0x885A4","expected_hex":"0230","replacement_hex":"0030"}
+  ],
+  "symbols": {
+    "sOptionMenuPtr":"0x0203956C",
+    "NativeOptionNames":"0x08393190",
+    "gMain":"0x03003130",
+    "FlagGet":"0x0806DEC5",
+    "FlagSet":"0x0806DE75",
+    "FlagClear":"0x0806DE9D",
+    "FillWindowPixelBuffer":"0x08004429",
+    "FillWindowPixelRect":"0x08004345",
+    "CopyWindowToVram":"0x08003EED",
+    "SetGpuReg":"0x08000A39",
+    "AddTextPrinterParameterized":"0x08002C45",
+    "AddTextPrinterParameterized3":"0x0812ED25"
+  },
+  "note":"Merge these sources/hooks/symbols into travel_profile.json. Builder must add FlyOptionDisableFlag as caller-reserved ordinary event flag; unset defaults ON. Font2 height12 and original 96px menu verified BPRJ1.0. NativeOptionsBuffer continuation fixed BPRJ1.0 address requires profile port if menu moved."
+}

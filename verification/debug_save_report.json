@@ -1,0 +1,37 @@
+{
+  "status": "verified by mGBA MCP; normal in-game save followed by ROM reset and Continue",
+  "date": "2026-10-12",
+  "mcpPort": 8770,
+  "rom": "C:/Users/liru55/Documents/agents/fly-reloaded/roms/mcp-8770/fly-reloaded-test.gba",
+  "save": "C:/Users/liru55/AppData/Local/Temp/fly-reloaded-mcp-8770/fly-reloaded-test.sav",
+  "state": "C:/Users/liru55/AppData/Local/Temp/fly-reloaded-mcp-8770/debug-baseline.ss0",
+  "playerName": "うい",
+  "playerNameBytes": "03 02 FF FF FF FF FF FF",
+  "party": [{"species": 25, "name": "ピカチュウ", "level": 50, "hp": 110, "move1": 19, "move1Name": "そらをとぶ", "move1PP": 15}],
+  "partyCount": 1,
+  "unlocks": {
+    "badges": "0x820 through 0x827 (8)",
+    "partyMenu": "0x828",
+    "flyDestinations": "0x890 through 0x8A3 (18 towns plus Route 4 and Route 10 Pokemon Centers, 20 total)",
+    "seviiMap123": "0x845",
+    "seviiMap4567": "0x846"
+  },
+  "excluded": "No indiscriminate event-flag enable, no story-completion flags, no dungeon-visit flags, no direct save editing",
+  "nativeJpAddresses": {
+    "CreateMon": "0x0803D1C1",
+    "SetMonData": "0x0803FA71",
+    "GetMonData": "0x0803F355",
+    "FlagSet": "0x0806DE75",
+    "FlagGet": "0x0806DEC5",
+    "gPlayerParty": "0x020241E4",
+    "gPlayerPartyCount": "0x02023F89",
+    "gSaveBlock2Ptr": "0x0300504C"
+  },
+  "addressSource": "CFRU-JP/BPRJ.ld; constants from CFRU-JP/include/pokemon.h and flags.h; original region_map.c verifies all 20 Fly destinations and Sevii map flags",
+  "saveVerification": "Normal REPORT saved a 131072-byte test save. mGBA MCP reset and Continue loaded player name, Pokemon, badges, and destinations. Read-only DebugInspect callback verified species=25, move=19, level=50, hp=110, partyCount=1, nameBytes=0xFF0203, badges=8, destinations=20, Sevii map flags=2.",
+  "uiVerification": "Continue menu displayed うい and eight badges. Pikachu summary displayed OT うい. Party menu showed そらをとぶ, and selecting it opened the normal Fly destination map.",
+  "evidenceDirectory": "C:/Users/liru55/Documents/agents/fly-reloaded/screenshots/mcp-8770",
+  "evidence": ["debug-continue-menu.png", "debug-pikachu-fly-menu.png", "debug-fly-destinations.png", "debug-final-baseline.png"],
+  "readyState": "Normal Pallet Town outdoor overworld; menus closed; gMain.callback2=0x08055E75",
+  "retailPatchImpact": "None: debug_init.c is absent from final_profile.json; initialization and read-only inspection are transient RAM debug code"
+}
