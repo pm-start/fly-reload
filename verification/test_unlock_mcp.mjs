@@ -49,7 +49,7 @@ async function waitFrames(count) {
 async function snapshot(label,expect={}) {
   if(!/^[a-z0-9_-]+$/i.test(label))throw Error('Invalid snapshot label');
   const save=await read(0x03005048),save2=await read(0x0300504c);
-  const state={label,frame:await frame(),save,save2,callback:await read(0x03003134)};
+  const state={label,frame:await frame(),save,save2,callback:await read(0x03003134),flight:await read(0x0203fffc)};
   if(save>=0x02000000&&save+0x3d68<=0x02040000) {
     const flags=await read(save+0xfff,8),location=await read(save+4);
     state.freeFlightUnlocked=!!(flags&0x40);state.animationEnabled=!(flags&0x80);
@@ -62,6 +62,7 @@ async function snapshot(label,expect={}) {
   if(expect.unlock!==undefined&&state.freeFlightUnlocked!==expect.unlock)throw Error('Unlock assertion failed');
   if(expect.animation!==undefined&&state.animationEnabled!==expect.animation)throw Error('Animation assertion failed');
   if(expect.field&&state.callback!==0x08055e75)throw Error('Expected ordinary field callback');
+  if(expect.idle&&state.flight!==0)throw Error('Flight state still active');
   if(expect.map&&(state.map.group!==expect.map[0]||state.map.num!==expect.map[1]))throw Error('Destination map assertion failed');
 }
 async function nativeFlag(flag,enabled) {

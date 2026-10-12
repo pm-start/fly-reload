@@ -236,4 +236,3 @@ __declspec(dllexport) unsigned workspace(void) { return sizeof(struct Workspace)
     print('PASS: config emitter schema/range/duplicates/unknown fields/64-entry cap.')
 
 if __name__=='__main__': main()
-

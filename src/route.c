@@ -186,4 +186,3 @@ done:
     if(!ok) direct(out,sg,sn,dg,dn);
     return out->count;
 }
-

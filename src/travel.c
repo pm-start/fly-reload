@@ -606,11 +606,3 @@ void FlyFreeStart(void) {
 /* Compatibility exports: new ON flow never enters native Fly field effects. */
 void FlyBeginCameraTravel(void) { CB2_LoadMap(); }
 void FlyTravelCruise(struct Task *task) { OriginalFlyInWithBird(task); }
-
-
-
-
-
-
-
-
